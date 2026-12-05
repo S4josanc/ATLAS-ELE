@@ -32,19 +32,42 @@ try {
     const norm=v=>String(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
     const site=v=>{try {const u=new URL(String(v||''));return u.hostname.replace(/^www\./,'').toLowerCase()+u.pathname.replace(/\/$/,'').toLowerCase()}catch{return ''}};
     const existing=data.filter(x=>['france','francia'].includes(norm(x.country)));
+    const hostname=v=>{try{return new URL(String(v||'')).hostname.replace(/^www\./,'').toLowerCase()}catch{return ''}};
+    const distanceMeters=(a,b)=>{
+      const lat1=Number(a.latitude??a.lat),lon1=Number(a.longitude??a.lng);
+      const lat2=Number(b.latitude??b.lat),lon2=Number(b.longitude??b.lng);
+      if(![lat1,lon1,lat2,lon2].every(Number.isFinite)||(!lat1&&!lon1)||(!lat2&&!lon2))return Infinity;
+      const rad=Math.PI/180,deltaLat=(lat2-lat1)*rad,deltaLon=(lon2-lon1)*rad;
+      const h=Math.sin(deltaLat/2)**2+Math.cos(lat1*rad)*Math.cos(lat2*rad)*Math.sin(deltaLon/2)**2;
+      return 6371000*2*Math.atan2(Math.sqrt(h),Math.sqrt(1-h));
+    };
     const classified=candidates.map(c=>{
       const byId=existing.filter(e=>String(e.id||'').toUpperCase().includes(c.uai));
       const byName=existing.filter(e=>norm(e.city)===norm(c.city)&&norm(e.name)===norm(c.name));
       const byWebsite=existing.filter(e=>norm(e.city)===norm(c.city)&&site(e.web)&&site(e.web)===site(c.website));
       const matches=[...new Map([...byId,...byName,...byWebsite].map(x=>[x.id,x])).values()];
+      // This is a conservative warning, not proof: coordinates may be centroids or imprecise.
+      const nearby=existing.map(e=>({e,meters:distanceMeters(c,e)}))
+        .filter(x=>x.meters<=250).sort((a,b)=>a.meters-b.meters).slice(0,8);
+      const sharedDomain=existing.filter(e=>norm(e.city)===norm(c.city)
+        &&hostname(e.web)&&hostname(e.web)===hostname(c.website)).slice(0,8);
+      const sameSourceCampus=candidates.filter(other=>other.uai!==c.uai
+        &&distanceMeters(c,other)<50).map(other=>other.uai);
+      const possibleCampus=nearby.length>0||sharedDomain.length>0||sameSourceCampus.length>0;
+      const status=matches.length?'possible_existing_match':
+        possibleCampus?'possible_shared_campus_or_nearby':'no_match_after_spatial_screen';
       return {uai:c.uai,name:c.name,city:c.city,address:c.address,website:c.website,
         evidence_source:c.source,existing_ids:matches.map(m=>m.id),
-        comparison_status:matches.length?'possible_existing_match':'no_exact_match_found',
-        review_note:matches.length?'Manual comparison required':'Exact keys did not match; fuzzy/location verification still required'};
+        nearby_existing:nearby.map(x=>({id:x.e.id,name:x.e.name,city:x.e.city,distance_m:Math.round(x.meters)})),
+        shared_domain_existing:sharedDomain.map(e=>({id:e.id,name:e.name})),
+        same_source_campus_uai:sameSourceCampus,
+        comparison_status:status,
+        review_note:'All statuses require manual inspection; no automatic addition or deletion'};
     });
     return {map_records:data.length,france_map_records:existing.length,
       compared:classified.length,possible_existing:classified.filter(x=>x.existing_ids.length).length,
-      no_exact_match:classified.filter(x=>!x.existing_ids.length).length,
+      possible_shared_campus:classified.filter(x=>x.comparison_status==='possible_shared_campus_or_nearby').length,
+      no_match_after_spatial_screen:classified.filter(x=>x.comparison_status==='no_match_after_spatial_screen').length,
       candidates:classified};
   },report.candidates);
   comparison.source_school_year=report.school_year;
