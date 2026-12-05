@@ -385,7 +385,15 @@ async function loadPublicMapData(){
 
   // Reviewed December 2026 schools with official identity and language evidence.
   // Append only: existing records and saved institution IDs remain untouched.
-  const reviewed2026=[...(window.ATLAS_FRANCE_SPANISH_20261205||[]),...(window.ATLAS_CENTRAL_EUROPE_SPANISH_20261205||[])];
+  const czSk2026=window.ATLAS_CZ_SK_SPANISH_20261205||{additions:[],enrichments:[]};
+  // Update exact existing IDs, never create a second marker for the same school.
+  for(const item of czSk2026.enrichments||[]){
+    const school=data.find(x=>x.id===item.targetId);
+    if(!school)throw Error('Missing established school for verified correction: '+item.targetId);
+    const {targetId,...update}=item;
+    Object.assign(school,update);
+  }
+  const reviewed2026=[...(window.ATLAS_FRANCE_SPANISH_20261205||[]),...(window.ATLAS_CENTRAL_EUROPE_SPANISH_20261205||[]),...(czSk2026.additions||[])];
   const legacyIds=new Set(data.map(x=>String(x.id||'').toUpperCase()));
   const reviewedNameKey=x=>[x.country,x.city,x.name].map(v=>String(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/ß/g,'ss').replace(/[^a-z0-9]+/g,' ').trim()).join('|');
   const legacyNames=new Set(data.map(reviewedNameKey));
