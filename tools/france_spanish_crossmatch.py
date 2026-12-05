@@ -78,6 +78,10 @@ def crossmatch(section_rows, get_directory):
             pending.append({"uai": uai, "reason": "directory match missing or ambiguous", "matches": len(rows)})
             continue
         r = rows[0]
+        actual_uai = str(r.get("identifiant_de_l_etablissement") or "").strip().upper()
+        if actual_uai != uai:
+            pending.append({"uai": uai, "reason": "directory UAI differs from requested UAI", "returned_uai": actual_uai})
+            continue
         record = {
             "uai": uai, "name": r.get("nom_etablissement"),
             "city": r.get("nom_commune"), "address": r.get("adresse_1"),
