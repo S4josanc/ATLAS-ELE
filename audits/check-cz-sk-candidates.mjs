@@ -24,16 +24,17 @@ for(const c of input.candidates){
  const sameId=records.filter(r=>String(r.id||'').toUpperCase()===c.id.toUpperCase());
  const sameHost=sameCountry.filter(r=>host(r.web)&&host(r.web)===host(c.web));
  const sameName=sameCountry.filter(r=>cleanName(r.name)===cleanName(c.name));
- const sameAddress=sameCountry.filter(r=>city(r.city)===city(c.city)&&norm(r.address).split(',')[0]===norm(c.address).split(',')[0]&&r.address);
+ const sameAddress=sameCountry.filter(r=>city(r.city)===city(c.city)&&norm(String(r.address).split(',')[0])===norm(String(c.address).split(',')[0])&&r.address);
  const near=sameCountry.map(r=>({r,d:km(c,r)})).filter(x=>x.d<=0.3).sort((a,b)=>a.d-b.d).slice(0,8);
  const all=new Map([...sameId,...sameHost,...sameName,...sameAddress,...near.map(x=>x.r)].map(r=>[r.id,r]));
  const matchList=[...all.values()].map(r=>({id:r.id,name:r.name,city:r.city,web:r.web,address:r.address,distanceMeters:Math.round(km(c,r)*1000),sameId:!!sameId.find(x=>x.id===r.id),sameHost:!!sameHost.find(x=>x.id===r.id),sameName:!!sameName.find(x=>x.id===r.id),sameAddress:!!sameAddress.find(x=>x.id===r.id)}));
  const expected=c.action==='enrich_existing';
- const status=expected?(all.has(c.targetId)?'enrichment_candidate':'target_missing'):(matchList.length?'review_existing_or_nearby':'no_known_overlap');
+ const exactStaged=records.some(r=>r.id===c.id&&['name','type','city','country','lat','lng','web','address','precision'].every(k=>r[k]===c[k]));
+ const status=expected?(all.has(c.targetId)?'enrichment_candidate':'target_missing'):(exactStaged?'staged_exact':(matchList.length?'review_existing_or_nearby':'no_known_overlap'));
  results.push({id:c.id,name:c.name,country:c.country,city:c.city,action:c.action,status,matchCount:matchList.length,matches:matchList});
  console.log('CANDIDATE',c.id,status,'matches='+matchList.length,matchList.map(m=>m.id+'('+m.distanceMeters+'m)').join(','));
 }
-const summary={baseRecords:records.length,candidates:results.length,uniqueProposalIDs:new Set(results.map(r=>r.id)).size,noKnownOverlap:results.filter(x=>x.status==='no_known_overlap').length,needsReview:results.filter(x=>x.status==='review_existing_or_nearby').length,enrichmentCandidates:results.filter(x=>x.status==='enrichment_candidate').length,missingTargets:results.filter(x=>x.status==='target_missing').length,published:0};
+const summary={baseRecords:records.length,candidates:results.length,uniqueProposalIDs:new Set(results.map(r=>r.id)).size,noKnownOverlap:results.filter(x=>x.status==='no_known_overlap').length,stagedExactly:results.filter(x=>x.status==='staged_exact').length,needsReview:results.filter(x=>x.status==='review_existing_or_nearby').length,enrichmentCandidates:results.filter(x=>x.status==='enrichment_candidate').length,missingTargets:results.filter(x=>x.status==='target_missing').length,published:0};
 console.log('CZ SK SCREENING',JSON.stringify(summary));
 await fs.writeFile(new URL('audits/cz-sk-candidate-screening.json',root),JSON.stringify({summary,results},null,2)+'\n');
 if(summary.missingTargets||summary.uniqueProposalIDs!==results.length)process.exitCode=1;
