@@ -23,7 +23,7 @@ def query(dataset, params):
     req = urllib.request.Request(url, headers={"User-Agent": "AtlasELE-research/1.0"})
     with urllib.request.urlopen(req, timeout=45) as response:
         raw = response.read()
-    if raw.startswith(b"\\x1f\\x8b"):
+    if raw[:2] == bytes((31, 139)):
         raw = gzip.decompress(raw)
     return json.loads(raw.decode("utf-8"))
 
