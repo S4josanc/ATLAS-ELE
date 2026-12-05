@@ -1,7 +1,7 @@
 {
   "checkedOn": "2026-12-05",
   "baseCountExpected": 9336,
-  "purpose": "Preflight proposals, not a live map data file",
+  "purpose": "Four reviewed additions and three updates to existing IDs, pending final browser audit",
   "candidates": [
     {
       "id": "CZ-REDIZO-600013863",
@@ -101,7 +101,7 @@
     },
     {
       "id": "SK-ICO-30852056",
-      "action": "add_if_new",
+      "action": "enrich_existing",
       "name": "Spojená škola sv. Vincenta de Paul",
       "type": "school",
       "city": "Bratislava",
@@ -116,11 +116,12 @@
       "sourceURL": "https://vdp.sk/spanielcina/",
       "addressSource": "https://vdp.sk/kontaktne-udaje/",
       "idSource": "https://vdp.sk/kontaktne-udaje/",
-      "coordinateSource": "https://vdp.sk/kontaktne-udaje/"
+      "coordinateSource": "https://vdp.sk/kontaktne-udaje/",
+      "targetId": "REC-SK-008"
     },
     {
       "id": "SK-EDUID-100000191",
-      "action": "add_if_new",
+      "action": "enrich_existing",
       "name": "Gymnázium Federica Garcíu Lorcu",
       "type": "school",
       "city": "Bratislava",
@@ -135,7 +136,8 @@
       "sourceURL": "https://www.gymhron.sk/5-rocny-vzdelavaci-program",
       "addressSource": "https://www.gymhron.sk/vysledky-prijimacich-konani-do-1-rocnika-v-skolskom-roku-2026-27",
       "idSource": "https://www.minedu.sk/data/att/a8d/34928.2e8af6.pdf",
-      "coordinateSource": "https://bratislava.oma.sk/u/hronska/3"
+      "coordinateSource": "https://bratislava.oma.sk/u/hronska/3",
+      "targetId": "REC-SK-007"
     }
   ]
 }
