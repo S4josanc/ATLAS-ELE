@@ -114,6 +114,8 @@ def crossmatch(section_rows, get_directory):
 
 def main():
     rows = fetch_all(SECTIONS, "section = 'ESPAGNOLE'")
+    if not rows:
+        raise RuntimeError("The French source returned zero Spanish-section rows; refusing an empty audit")
     def lookup(uai):
         safe = uai.replace("'", "''")
         return query(DIRECTORY, {"where": "identifiant_de_l_etablissement = '" + safe + "'", "limit": 2})
