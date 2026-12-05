@@ -11,7 +11,7 @@ module = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(module)
 
 def section(uai, year=2026):
-    return {"uai": uai, "rentree_scolaire": year, "section": "ESPAGNOLE"}
+    return {"uai": uai, "annee": year, "section": "ESPAGNOLE"}
 
 def directory():
     return {"results": [{
