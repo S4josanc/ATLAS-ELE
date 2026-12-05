@@ -1,5 +1,12 @@
 # ATLAS ELE public map data
 
+## Poland and Czechia, December 2026 (8 noncapital schools)
+
+- `poland-czech-spanish-20261205.js` contains 8 reviewed additional school records: 3 Czech schools in Brno, Jihlava and Olomouc, and 5 Polish schools in Kielce, Białystok and Toruń. Each entry has a school website, evidence of Spanish teaching and an independently supported address-point coordinate.
+- Pre-import matching against the browser-audited **9,340 existing records** found no same-school duplicate. One distinct academy is about 209 m from the I LO in Toruń, so spatial proximity alone must not trigger merging.
+- The publication gate requires Chrome to report **9,348 map records / markers / IDs**, with all 8 new records matched and no changes to the previously published 9,340.
+- See [documentation and source decisions](../audits/poland-czech-20261205.md). Recorded sites are not surveyed entrances. Totals describe markers, not certified unique physical institutions.
+
 This directory contains the public map datasets. Do not use the old master database count as the current live-map count.
 
 ## Chequia y Eslovaquia (5 diciembre 2026, PR #23)
