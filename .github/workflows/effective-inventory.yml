@@ -4,6 +4,8 @@ on:
     branches: [main]
     paths:
       - 'audits/capture-effective-inventory.mjs'
+      - 'audits/check-cz-sk-candidates.mjs'
+      - 'audits/cz-sk-candidates-20261205.json'
       - '.github/workflows/effective-inventory.yml'
       - 'app.js'
       - 'index.html'
@@ -33,10 +35,14 @@ jobs:
           npm install --no-save playwright
       - name: Capture effective institutions
         run: node audits/capture-effective-inventory.mjs
+      - name: Crosscheck Czech and Slovak proposals against the rendered map
+        run: node audits/check-cz-sk-candidates.mjs
       - name: Save inventory result
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: atlas-effective-inventory
-          path: audits/effective-inventory.json
+          path: |
+            audits/effective-inventory.json
+            audits/cz-sk-candidate-screening.json
           if-no-files-found: warn
