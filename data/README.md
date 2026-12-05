@@ -2,6 +2,13 @@
 
 This directory contains the public map datasets. Do not use the old master database count as the current live-map count.
 
+## Chequia y Eslovaquia (5 diciembre 2026, PR #23)
+
+- `cz-sk-spanish-20261205.js`: cuatro centros nuevos de Chequia y tres fichas ya existentes corregidas con identificadores conservados (`CZ-000009`, `REC-SK-008`, `REC-SK-007`). Las webs oficiales documentan la enseñanza de español, y cada localización guarda un enlace de procedencia.
+- La auditoría inicial de propuestas comparó siete instituciones con los **9.336 registros** del navegador: cuatro sin coincidencias, tres como actualizaciones, cero altas duplicadas previstas. Se revisó identidad, dominio web, dirección y proximidad hasta 300 m. Las nuevas direcciones no representan necesariamente entradas topografiadas.
+- Tras completar la validación del navegador, el objetivo es **9.340 marcadores**, con los 9.336 registros anteriores intactos salvo estas tres correcciones documentadas. El total describe marcadores, no centros físicos únicos.
+- [Ficha de decisiones y fuentes](../audits/cz-sk-20261205.md); [datos de procedencia](../audits/cz-sk-candidates-20261205.json).
+
 ## December 2026, second Berlin and Austria batch
 
 - `central-europe-spanish-20261205-wave2.js` adds 169 reviewed records: 150 in Berlin and 19 in Austria. The actual app loader produces **9,336 records with distinct IDs**, including Germany 235 and Austria 52, from the browser-confirmed 9,167-record baseline. All 9,167 prior public records are unchanged. The Chrome inventory check is the publication gate for the rendered totals.
