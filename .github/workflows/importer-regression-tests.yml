@@ -1,0 +1,22 @@
+name: ATLAS importer regression tests
+on:
+  pull_request:
+    paths:
+      - 'tools/validate_batch.py'
+      - 'tools/france_spanish_crossmatch.py'
+      - 'tests/test_validate_batch_coordinates.py'
+      - 'tests/test_france_spanish_crossmatch.py'
+      - '.github/workflows/importer-regression-tests.yml'
+  workflow_dispatch:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run import validation tests
+        run: python3 -m unittest discover -s tests -p 'test_*coordinates.py' -v
+      - name: Run French crossmatch tests
+        run: python3 -m unittest discover -s tests -p 'test_france_spanish_crossmatch.py' -v
