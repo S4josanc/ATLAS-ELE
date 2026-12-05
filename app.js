@@ -383,6 +383,18 @@ async function loadPublicMapData(){
   window.ATLAS_VERIFIED_SPAIN_STATS=mergeVerifiedSchools(data,verifiedSpain);
   console.info('[ATLAS] Verified schools',window.ATLAS_VERIFIED_SPAIN_STATS);
 
+  // December 2026 French candidate batch: distinct UAI schools with official evidence.
+  // Never replace an existing record; legacy schools and their IDs remain untouched.
+  const france2026=window.ATLAS_FRANCE_SPANISH_20261205||[];
+  const legacyIds=new Set(data.map(x=>String(x.id||'').toUpperCase()));
+  for(const school of france2026){
+    if(legacyIds.has(String(school.id||'').toUpperCase()))continue;
+    const duplicateName=data.some(x=>x.country==='France'&&String(x.city||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()===String(school.city||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()&&String(x.name||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()===String(school.name||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase());
+    if(duplicateName)continue;
+    data.push({...school});
+    legacyIds.add(String(school.id).toUpperCase());
+  }
+
   render();
   const requestedId=new URLSearchParams(window.location.search).get('institution');
   if(requestedId){const requested=data.find(x=>x.id===requestedId);if(requested){map.flyTo([requested.lat,requested.lng],Math.min(12,requested.precision==='city'?9:12),{duration:1});show(requested)}}
