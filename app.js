@@ -393,7 +393,7 @@ async function loadPublicMapData(){
     const {targetId,...update}=item;
     Object.assign(school,update);
   }
-  const reviewed2026=[...(window.ATLAS_FRANCE_SPANISH_20261205||[]),...(window.ATLAS_CENTRAL_EUROPE_SPANISH_20261205||[]),...(czSk2026.additions||[])];
+  const reviewed2026=[...(window.ATLAS_FRANCE_SPANISH_20261205||[]),...(window.ATLAS_CENTRAL_EUROPE_SPANISH_20261205||[]),...(czSk2026.additions||[]),...(window.ATLAS_POLAND_CZECH_SPANISH_20261205||[])];
   const legacyIds=new Set(data.map(x=>String(x.id||'').toUpperCase()));
   const reviewedNameKey=x=>[x.country,x.city,x.name].map(v=>String(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/ß/g,'ss').replace(/[^a-z0-9]+/g,' ').trim()).join('|');
   const legacyNames=new Set(data.map(reviewedNameKey));
