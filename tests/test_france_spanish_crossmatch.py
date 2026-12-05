@@ -15,6 +15,7 @@ def section(uai, year=2026):
 
 def directory():
     return {"results": [{
+        "identifiant_de_l_etablissement": "0011111A",
         "nom_etablissement": "Collège Exemple", "nom_commune": "Paris",
         "adresse_1": "10 rue Exemple", "code_postal": "75001",
         "latitude": 48.8566, "longitude": 2.3522,
@@ -34,7 +35,7 @@ class CrossmatchTests(unittest.TestCase):
     def test_only_latest_year_and_unique_uai(self):
         rows = [section("0011111A", 2025), section("0011111A", 2026),
                 section("0011111A", 2026), section("0011112B", 2026)]
-        report = module.crossmatch(rows, lambda uai: directory())
+        report = module.crossmatch(rows, lambda uai: {**directory(), "results": [{**directory()["results"][0], "identifiant_de_l_etablissement": uai}]})
         self.assertEqual(report["school_year"], 2026)
         self.assertEqual(report["unique_current_uai"], 2)
         self.assertEqual(report["matched_with_basic_fields"], 2)
@@ -50,6 +51,13 @@ class CrossmatchTests(unittest.TestCase):
     def test_invalid_coordinates_go_to_review(self):
         data = directory()
         data["results"][0]["latitude"] = float("nan")
+        report = module.crossmatch([section("0011111A")], lambda uai: data)
+        self.assertEqual(report["matched_with_basic_fields"], 0)
+        self.assertEqual(report["requires_review"], 1)
+
+    def test_wrong_directory_uai_goes_to_review(self):
+        data = directory()
+        data["results"][0]["identifiant_de_l_etablissement"] = "0099999Z"
         report = module.crossmatch([section("0011111A")], lambda uai: data)
         self.assertEqual(report["matched_with_basic_fields"], 0)
         self.assertEqual(report["requires_review"], 1)
