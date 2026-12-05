@@ -4,8 +4,13 @@ import http from 'node:http';
 import { readFile, mkdir, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { runInNewContext } from 'node:vm';
 import { chromium } from 'playwright';
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
+// Read the reviewed batch independently of index.html so a missing script tag fails the audit.
+const reviewedContext={window:{}};
+runInNewContext(await readFile(path.join(root,'data','central-europe-spanish-20261205.js'),'utf8'),reviewedContext);
+const reviewedCentralEurope=reviewedContext.window.ATLAS_CENTRAL_EUROPE_SPANISH_20261205;
 const mime={'.html':'text/html; charset=utf-8','.js':'application/javascript; charset=utf-8','.json':'application/json; charset=utf-8','.css':'text/css; charset=utf-8','.png':'image/png','.jpg':'image/jpeg','.svg':'image/svg+xml'};
 const server=http.createServer(async(req,res)=>{
  try{
@@ -59,6 +64,8 @@ try{
   const statText=document.querySelector('[data-live-stat="institutions"] strong')?.textContent||'';
   return {
    capturedAt:new Date().toISOString(),mapRecords:records.length,mapMarkers,
+   // Whitelisted public map fields only; no email, phone or internal contact data.
+   publicRecords:records,
    displayedCount:Number(statText.replace(/[^0-9]/g,'')),uniqueIDs:new Set(ids).size,
    uniqueNameCityCountryKeys:groups.size,potentialDuplicateNameGroups:duplicatedNames.length,
    duplicateNamesSample:duplicatedNames.slice(0,30),
@@ -75,6 +82,11 @@ try{
  });
  metrics.jsErrors=jsErrors;
  metrics.failedRequests=failedRequests;
+ const reviewedFields=['name','type','city','country','lat','lng','web','address','precision'];
+ metrics.reviewedCentralEurope=reviewedCentralEurope.map(school=>{
+  const matches=metrics.publicRecords.filter(x=>x.id===school.id);
+  return {id:school.id,matched:matches.length,correct:matches.length===1&&reviewedFields.every(key=>matches[0][key]===school[key])};
+ });
  await mkdir(path.join(root,'audits'),{recursive:true});
  await writeFile(path.join(root,'audits','effective-inventory.json'),JSON.stringify(metrics,null,2)+'\n');
  console.log('EFFECTIVE INVENTORY',JSON.stringify({
@@ -83,11 +95,13 @@ try{
   uniqueNameCityCountryKeys:metrics.uniqueNameCityCountryKeys,
   potentialDuplicateNameGroups:metrics.potentialDuplicateNameGroups,
   spanishSchools:metrics.spanishSchools,recordsWithAddress:metrics.recordsWithAddress,recordsWithWebsite:metrics.recordsWithWebsite,recordsWithAddressWebsiteAndCoordinates:metrics.recordsWithAddressWebsiteAndCoordinates,
-  verifiedBatch:metrics.verifiedBatch,
+   verifiedBatch:metrics.verifiedBatch,
+   reviewedCentralEurope:{expected:reviewedCentralEurope.length,correct:metrics.reviewedCentralEurope.filter(x=>x.correct).length},
   packedMasterFragments:metrics.packedMasterFragments,
   jsErrors:jsErrors.slice(0,6),failedRequests:failedRequests.slice(0,6)
  }));
  if(metrics.mapRecords!==metrics.mapMarkers||metrics.mapRecords!==metrics.displayedCount)throw Error('Map marker count does not match the rendered count.');
+ if(!reviewedCentralEurope.length||metrics.reviewedCentralEurope.some(x=>!x.correct))throw Error('A reviewed Central European school is missing, duplicated or changed in the effective map.');
  const expectedVerified=metrics.verifiedCoordinatesAndAddresses.length;
  if(expectedVerified<12||metrics.verifiedBatch?.sourceRows!==expectedVerified||metrics.verifiedBatch.skipped!==0||metrics.verifiedBatch.added+metrics.verifiedBatch.enriched!==expectedVerified)throw Error('Verified school records were missing or ambiguous.');
  if(metrics.verifiedCoordinatesAndAddresses.some(x=>!x.correctCoordinatesAndAddress))throw Error('A verified school is missing or not at its government-supplied coordinates.');

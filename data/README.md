@@ -21,6 +21,14 @@ This directory contains the public map datasets. Do not use the old master datab
 ## Verification rules
 Use official centre IDs where available. Preserve existing IDs and backup files. For each campus verify the exact postal address, location of that physical site and official website. Shared educational domains and rural-school-group websites must not be treated as proof of duplicate campuses. Do not automatically merge or delete homonymous schools or primary/secondary schools at nearby addresses.
 
+## Germany and Austria December 2026 additions
+- `central-europe-spanish-20261205.js` contains 28 reviewed Spanish-teaching schools: 16 in Berlin and 12 in Austria, identified by official BSN or SKZ codes.
+- Explicit Spanish-provision sources, current postal addresses, official websites and location provenance are documented in [`audits/central-europe-20261205.md`](../audits/central-europe-20261205.md). Website destinations were checked on 2026-12-05, including corrections to stale directory links.
+- Duplicate screening against all 9,139 baseline map records and within the batch found no ID/name/address/domain collision or site within 250 m. Existing records and IDs are preserved. The expected increment is +28, to 9,167 map records; Germany goes from 69 to 85 and Austria from 21 to 33.
+- Berlin coordinates are official main-site points for 2026/27. Austrian points come from the latest exposed Statistik Austria layer, 2024/25, with current school addresses checked separately. Precision is `address`, not a surveyed entrance claim.
+- Austrian location data attribution: **Datenquelle: Statistik Austria - data.statistik.gv.at**, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The map displays the source and license credit. Field selection and joins are documented in the audit.
+- The browser inventory checks every imported ID and its expected address, website and coordinates, and includes only whitelisted public fields in its downloadable record snapshot.
+
 ## Reproducible inventory
 Run `node audits/capture-effective-inventory.mjs` from the repository root in an environment with Playwright and Chrome installed. This captures the **browser-effective** count, possible duplicate groups and coordinate/address matches, and writes `audits/effective-inventory.json`. See the GitHub Actions inventory check for the last successful run. Source-row counts alone are not a substitute for this browser test.
 

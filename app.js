@@ -383,16 +383,21 @@ async function loadPublicMapData(){
   window.ATLAS_VERIFIED_SPAIN_STATS=mergeVerifiedSchools(data,verifiedSpain);
   console.info('[ATLAS] Verified schools',window.ATLAS_VERIFIED_SPAIN_STATS);
 
-  // December 2026 French candidate batch: distinct UAI schools with official evidence.
-  // Never replace an existing record; legacy schools and their IDs remain untouched.
-  const france2026=window.ATLAS_FRANCE_SPANISH_20261205||[];
+  // Reviewed December 2026 schools with official identity and language evidence.
+  // Append only: existing records and saved institution IDs remain untouched.
+  const reviewed2026=[...(window.ATLAS_FRANCE_SPANISH_20261205||[]),...(window.ATLAS_CENTRAL_EUROPE_SPANISH_20261205||[])];
   const legacyIds=new Set(data.map(x=>String(x.id||'').toUpperCase()));
-  for(const school of france2026){
+  const reviewedNameKey=x=>[x.country,x.city,x.name].map(v=>String(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/ß/g,'ss').replace(/[^a-z0-9]+/g,' ').trim()).join('|');
+  const legacyNames=new Set(data.map(reviewedNameKey));
+  for(const school of reviewed2026){
     if(legacyIds.has(String(school.id||'').toUpperCase()))continue;
-    const duplicateName=data.some(x=>x.country==='France'&&String(x.city||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()===String(school.city||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()&&String(x.name||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()===String(school.name||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase());
-    if(duplicateName)continue;
+    if(legacyNames.has(reviewedNameKey(school)))continue;
     data.push({...school});
     legacyIds.add(String(school.id).toUpperCase());
+    legacyNames.add(reviewedNameKey(school));
+  }
+  if((window.ATLAS_CENTRAL_EUROPE_SPANISH_20261205||[]).some(x=>x.country==='Austria')){
+    map.attributionControl.addAttribution('Austria: <a href="https://data.statistik.gv.at/web/meta.jsp?dataset=OGDEXT_SCHULSRV_1" target="_blank" rel="noopener">Statistik Austria</a> (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>)');
   }
 
   render();
