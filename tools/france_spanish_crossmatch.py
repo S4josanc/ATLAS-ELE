@@ -45,13 +45,13 @@ def choose_current_sections(rows):
     """Use latest reported rentrée per UAI; never count repeated UAI as multiple sites."""
     by_uai = {}
     pending = []
-    latest = max((int(row.get("rentree_scolaire") or 0) for row in rows), default=0)
+    latest = max((int(row.get("annee") or 0) for row in rows), default=0)
     for row in rows:
         uai = str(row.get("uai") or "").strip().upper()
         if not re.fullmatch(r"[0-9]{7}[A-Z]", uai):
             pending.append({"reason": "missing or invalid UAI", "section": row})
             continue
-        year = int(row.get("rentree_scolaire") or 0)
+        year = int(row.get("annee") or 0)
         if year != latest:
             continue
         by_uai.setdefault(uai, []).append(row)
