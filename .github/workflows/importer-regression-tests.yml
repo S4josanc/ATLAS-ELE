@@ -20,3 +20,26 @@ jobs:
         run: python3 -m unittest discover -s tests -p 'test_*coordinates.py' -v
       - name: Run French crossmatch tests
         run: python3 -m unittest discover -s tests -p 'test_france_spanish_crossmatch.py' -v
+  france_discovery:
+    needs: test
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch official French Spanish-section candidates (audit only)
+        run: python3 tools/france_spanish_crossmatch.py
+      - name: Print non-identifying audit summary
+        if: always()
+        run: |
+          if [ -f audits/france-spanish-uai-crossmatch.json ]; then
+            python3 -c 'import json; d=json.load(open("audits/france-spanish-uai-crossmatch.json")); print({k:d[k] for k in ("school_year","official_spanish_rows","unique_current_uai","matched_with_basic_fields","requires_review","publication_performed")})'
+          fi
+      - name: Save candidates and unresolved records for manual cross-check
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: france-spanish-2026-audit
+          path: audits/france-spanish-uai-crossmatch.json
+          if-no-files-found: warn
