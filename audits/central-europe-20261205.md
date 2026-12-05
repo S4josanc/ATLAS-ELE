@@ -22,6 +22,7 @@ The app appends the batch after legacy merges and protects existing IDs and norm
 
 ## Resolved source discrepancies
 
+- **Vienna city label:** Stubenbastei uses `Vienna`, matching the prevalent existing AtlasELE city label. Its official postal address retains `Wien`; this avoids adding a third spelling to city counts.
 - **Tagore-Gymnasium, BSN 10Y01:** the WFS spells the name `Tare-Gymnasium` and gives `https://www.tare-gymnasium.de`. The [school portrait](https://www.bildung.berlin.de/Schulverzeichnis/Schulportrait.aspx?IDSchulzweig=30799) and [school contact page](https://tagore-gymnasium.de/schulportraet/kontakt/) confirm Tagore, its official identifier/address and the corrected domain. The BSN and geographic point are unchanged.
 - **Wald-Gymnasium:** follow the observed redirect to `https://www.wald-gymnasium.de/`.
 - **Hans-und-Hilde-Coppi-Gymnasium:** follow the official HTML redirect to `https://www.coppi-gym.de/wp/`.

@@ -577,7 +577,7 @@ window.ATLAS_CENTRAL_EUROPE_SPANISH_20261205 = [
     "officialId": "901046",
     "name": "GRG 1 Stubenbastei",
     "type": "school",
-    "city": "Wien",
+    "city": "Vienna",
     "country": "Austria",
     "lat": 48.2068,
     "lng": 16.3781,
