@@ -11,6 +11,13 @@ This directory contains the public map datasets. Do not use the old master datab
 - The browser audit has flagged **56 possible same-name/city/country groups among historical records** for human review; these are not 56 confirmed duplicates.
 - The prior 3,404-institution count (5,338 master rows minus 1,934 high-confidence duplicates) is historical and must not be presented as the current live-map total.
 
+## France December 2026 additions (PR #20)
+- Three separately documented centres with official UAI IDs, confirmed Spanish international sections, school websites and Onisep records: `FR-UAI-0170077S` (La Rochelle), `FR-UAI-0171418Z` (La Rochelle), `FR-UAI-0291824A` (Brest).
+- Source coordinates are **street-level geocodes**, not independently surveyed campus entrances, so location precision is conservatively labelled `city`.
+- Browser inventory on the PR branch (2026-12-05): **9,139 map records, 9,139 marker IDs**. This is +3 over the previously published 9,136-record baseline; it is not a certified worldwide total of physical institutions.
+- Valbonne and Saint-Germain-en-Laye cases remain withheld to avoid possible shared-campus duplicates.
+- Audit sources: `audits/france-2026-shortlist.md` and GitHub Actions' France comparison artifacts.
+
 ## Verification rules
 Use official centre IDs where available. Preserve existing IDs and backup files. For each campus verify the exact postal address, location of that physical site and official website. Shared educational domains and rural-school-group websites must not be treated as proof of duplicate campuses. Do not automatically merge or delete homonymous schools or primary/secondary schools at nearby addresses.
 

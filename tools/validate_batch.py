@@ -4,7 +4,7 @@ Usage: python3 tools/validate_batch.py candidates.json existing.json
 Inputs are arrays of ATLAS records [id,name,type,city,country,lat,lng,web,verified,address,precision,source].
 This tool validates supplied evidence; it does NOT independently verify source truth.
 """
-import json,sys,re,unicodedata,urllib.parse
+import json,sys,re,unicodedata,urllib.parse,math
 def norm(s):
  s=unicodedata.normalize("NFKD",str(s or "")).casefold()
  return re.sub(r"[^a-z0-9]","", "".join(c for c in s if not unicodedata.combining(c)))
@@ -28,7 +28,7 @@ def validate(candidates,existing):
   if not isinstance(r,list) or len(r)<12: errors.append([idx,["missing required fields"]]);continue
   id,name,typ,city,country,lat,lng,web,verified,address,precision,source=r[:12]
   if not all(isinstance(x,str) and x.strip() for x in (id,name,city,country,web,address,source)):why.append("missing identity/address/source")
-  if not isinstance(lat,(int,float)) or not isinstance(lng,(int,float)) or not(-90<=lat<=90 and -180<=lng<=180):why.append("invalid coordinates")
+  if any(type(v) not in (int,float) or not math.isfinite(v) for v in (lat,lng)) or not(-90<=lat<=90 and -180<=lng<=180):why.append("invalid coordinates")
   if precision not in ("exact","address"):why.append("location not address-level")
   if verified is not True:why.append("not marked verified")
   if urllib.parse.urlparse(web).scheme not in ("http","https") or not domain(web):why.append("invalid official website URL")

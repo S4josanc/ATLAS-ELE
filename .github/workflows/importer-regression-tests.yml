@@ -1,0 +1,72 @@
+name: ATLAS importer regression tests
+on:
+  pull_request:
+    paths:
+      - 'tools/validate_batch.py'
+      - 'tools/france_spanish_crossmatch.py'
+      - 'audits/crossmatch-france-existing.mjs'
+      - 'tests/test_validate_batch_coordinates.py'
+      - 'tests/test_france_spanish_crossmatch.py'
+      - '.github/workflows/importer-regression-tests.yml'
+  workflow_dispatch:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run import validation tests
+        run: python3 -m unittest discover -s tests -p 'test_*coordinates.py' -v
+      - name: Run French crossmatch tests
+        run: python3 -m unittest discover -s tests -p 'test_france_spanish_crossmatch.py' -v
+  france_discovery:
+    needs: test
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch official French Spanish-section candidates (audit only)
+        run: python3 tools/france_spanish_crossmatch.py
+      - name: Print non-identifying audit summary
+        if: always()
+        run: |
+          if [ -f audits/france-spanish-uai-crossmatch.json ]; then
+            python3 -c 'import json; d=json.load(open("audits/france-spanish-uai-crossmatch.json")); print({k:d[k] for k in ("school_year","official_spanish_rows","unique_current_uai","matched_with_basic_fields","requires_review","publication_performed")})'
+          fi
+      - name: Save candidates and unresolved records for manual cross-check
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: france-spanish-2026-audit
+          path: audits/france-spanish-uai-crossmatch.json
+          if-no-files-found: warn
+  france_compare:
+    needs: france_discovery
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@v4
+        with:
+          name: france-spanish-2026-audit
+          path: audits
+      - name: Install browser runtime
+        run: npm install --no-save playwright
+      - name: Crosscheck candidates with effective browser map (no publication)
+        run: node audits/crossmatch-france-existing.mjs
+      - name: Save review list
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: france-2026-atlas-comparison
+          path: audits/france-2026-vs-atlas.json
+          if-no-files-found: warn
