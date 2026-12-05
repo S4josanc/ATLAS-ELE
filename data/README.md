@@ -2,7 +2,16 @@
 
 This directory contains the public map datasets. Do not use the old master database count as the current live-map count.
 
-## Inventory status (audit reviewed 2026-11-06)
+## December 2026, second Berlin and Austria batch
+
+- `central-europe-spanish-20261205-wave2.js` adds 169 reviewed records: 150 in Berlin and 19 in Austria. The actual app loader produces **9,336 records with distinct IDs**, including Germany 235 and Austria 52, from the browser-confirmed 9,167-record baseline. All 9,167 prior public records are unchanged. The Chrome inventory check is the publication gate for the rendered totals.
+- The Berlin review covers all 181 secondary profiles in the selected official Spanish filter, consolidated into 178 BSNs: 150 additions, 17 already mapped and 11 withheld or excluded. Another 15 profiles fall outside the selected school types. This does not claim complete coverage of Germany or all Berlin school types.
+- Every accepted record has primary evidence for Spanish provision, an official BSN/SKZ, a checked school website and a postal address. Exact IDs, normalized names, website domains, addresses and nearby sites were screened against all baseline records and within the batch; nearby institutions were reviewed individually.
+- The [source audit](../audits/central-europe-20261205-wave2.md) lists all 169 schools, source corrections and withheld cases. The [decision register](../audits/central-europe-20261205-wave2-decisions.json) preserves the complete Berlin screening and independent review decisions.
+- Berlin coordinates retain the 2026/27 official main-site points. Austria retains the 2024/25 Statistik Austria points with separately checked current addresses; neither set claims surveyed entrances. The existing Austrian source and CC BY 4.0 map credit applies to this additional selection.
+- The browser audit independently reads both reviewed batches and verifies all 197 Central European additions, including their expected addresses, websites and original coordinates. Its public-record export supports a before/after preservation check.
+
+## Historical inventory status (audit reviewed 2026-11-06)
 - Last successful browser inventory (2026-11-04): **9,136 map records / markers**; **9,136 distinct record IDs**. This is a marker count, **not a certified count of unique physical institutions**.
 - The 18 `spain-verified-*.js` batches contain **6,414 source rows**, all with distinct official-style IDs, a postal address with five-digit postcode, a syntactically valid HTTP(S) website, and numeric coordinates within Spain.
 - Distribution of those 6,414 source rows: Catalonia 2,441; Valencian Community 1,622; Madrid 1,532; Castilla y León 733; Aragón 86.
@@ -24,7 +33,7 @@ Use official centre IDs where available. Preserve existing IDs and backup files.
 ## Germany and Austria December 2026 additions
 - `central-europe-spanish-20261205.js` contains 28 reviewed Spanish-teaching schools: 16 in Berlin and 12 in Austria, identified by official BSN or SKZ codes.
 - Explicit Spanish-provision sources, current postal addresses, official websites and location provenance are documented in [`audits/central-europe-20261205.md`](../audits/central-europe-20261205.md). Website destinations were checked on 2026-12-05, including corrections to stale directory links.
-- Duplicate screening against all 9,139 baseline map records and within the batch found no ID/name/address/domain collision or site within 250 m. Existing records and IDs are preserved. The expected increment is +28, to 9,167 map records; Germany goes from 69 to 85 and Austria from 21 to 33.
+- Duplicate screening against all 9,139 baseline map records and within the batch found no ID/name/address/domain collision or site within 250 m. Existing records and IDs were preserved. The browser-confirmed increment was +28, to 9,167 map records; Germany went from 69 to 85 and Austria from 21 to 33.
 - Berlin coordinates are official main-site points for 2026/27. Austrian points come from the latest exposed Statistik Austria layer, 2024/25, with current school addresses checked separately. Precision is `address`, not a surveyed entrance claim.
 - Austrian location data attribution: **Datenquelle: Statistik Austria - data.statistik.gv.at**, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The map displays the source and license credit. Field selection and joins are documented in the audit.
 - The browser inventory checks every imported ID and its expected address, website and coordinates, and includes only whitelisted public fields in its downloadable record snapshot.

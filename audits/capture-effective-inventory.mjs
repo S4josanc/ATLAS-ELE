@@ -7,10 +7,14 @@ import { fileURLToPath } from 'node:url';
 import { runInNewContext } from 'node:vm';
 import { chromium } from 'playwright';
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
-// Read the reviewed batch independently of index.html so a missing script tag fails the audit.
+// Read reviewed batches independently of index.html so a missing script tag fails the audit.
 const reviewedContext={window:{}};
-runInNewContext(await readFile(path.join(root,'data','central-europe-spanish-20261205.js'),'utf8'),reviewedContext);
+for(const filename of ['central-europe-spanish-20261205.js','central-europe-spanish-20261205-wave2.js']){
+ runInNewContext(await readFile(path.join(root,'data',filename),'utf8'),reviewedContext);
+}
 const reviewedCentralEurope=reviewedContext.window.ATLAS_CENTRAL_EUROPE_SPANISH_20261205;
+const reviewedIds=reviewedCentralEurope.map(x=>String(x.id||'').trim().toUpperCase());
+if(reviewedIds.some(id=>!id)||new Set(reviewedIds).size!==reviewedIds.length)throw Error('Reviewed source batches contain a missing or duplicate school ID.');
 const mime={'.html':'text/html; charset=utf-8','.js':'application/javascript; charset=utf-8','.json':'application/json; charset=utf-8','.css':'text/css; charset=utf-8','.png':'image/png','.jpg':'image/jpeg','.svg':'image/svg+xml'};
 const server=http.createServer(async(req,res)=>{
  try{
