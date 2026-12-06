@@ -1,0 +1,627 @@
+{
+  "checkedOn": "2026-12-06",
+  "baseCommit": "424c8b4009beb00d3109c8426bb990c009c2c7d9",
+  "baselineArtifact": 15956070210,
+  "baselineRecords": 9348,
+  "candidateCount": 13,
+  "screening": "Exact ID, normalized name, website host, street address with city aliases, and distance <=350m. Review of all existing city records also covers missing websites and city-centre coordinates.",
+  "decisions": [
+    {
+      "id": "PL-RSPO-8286",
+      "record": {
+        "id": "PL-RSPO-8286",
+        "name": "IV Liceum Ogólnokształcące im. Tadeusza Kościuszki",
+        "type": "school",
+        "city": "Kraków",
+        "country": "Poland",
+        "lat": 50.041186737419544,
+        "lng": 19.946004993817958,
+        "web": "https://www.iv-lo.krakow.pl/",
+        "address": "ul. Krzemionki 11, 30-525 Kraków, Poland",
+        "program": "Español de continuación; opción de español ampliado en el grupo GH. Oferta 2026/27 sin grupo de principiantes.",
+        "precision": "address",
+        "verified": true,
+        "checkedOn": "2026-12-06",
+        "officialId": "8286",
+        "sourceURL": "https://www.iv-lo.krakow.pl/jezyki-obce-7/",
+        "addressSource": "https://www.iv-lo.krakow.pl/jezyki-obce-7/",
+        "coordinateSource": "https://adresy.app/szkoly/iv-liceum-ogolnoksztalcace-im-tadeusza-kosciuszki-w-krakowie-8286/",
+        "identifierSource": "https://rspo.gov.pl/institutions/8286"
+      },
+      "sourceEvidence": {
+        "coordinateEvidence": "Address directory's OpenStreetMap directions link contains destination 50.041186737419544,19.946004993817958. The directory describes address matching against PRG; this is a secondary-source address point, not surveyed entrance coordinates.",
+        "programEvidence": "School's 2026/27 languages page offers continuing Spanish and the GH advanced Spanish group. It explicitly says no beginner Spanish group is planned.",
+        "caveat": "Spanish continuation only in the 2026/27 recruitment; do not describe as a beginner course. RSPO 8286 detail was retrieved in indexed search; direct open renders a JavaScript shell."
+      },
+      "baselineMatches": [],
+      "decision": "add_new_institution"
+    },
+    {
+      "id": "PL-RSPO-479956",
+      "record": {
+        "id": "PL-RSPO-479956",
+        "name": "XLV Liceum Ogólnokształcące im. Wisławy Szymborskiej",
+        "type": "school",
+        "city": "Kraków",
+        "country": "Poland",
+        "lat": 50.0556,
+        "lng": 19.9514,
+        "web": "https://zso1.edu.pl/",
+        "address": "ul. ks. Franciszka Blachnickiego 1, 31-535 Kraków, Poland",
+        "program": "Español desde nivel inicial como segunda lengua; oferta de admisión 2026/27.",
+        "precision": "address",
+        "verified": true,
+        "checkedOn": "2026-12-06",
+        "officialId": "479956",
+        "sourceURL": "https://zso1.edu.pl/rekrutacja-lo-xlv/",
+        "addressSource": "https://www.bip.krakow.pl/?bip_id=642&dok=struktura",
+        "coordinateSource": "https://sprawdzadres.pl/malopolskie/krakow/franciszka-blachnickiego/1",
+        "identifierSource": "https://portaledukacyjny.krakow.pl/instcbi/195718/2270/1/liceum"
+      },
+      "sourceEvidence": {
+        "coordinateEvidence": "Secondary address report explicitly identifies Zespół Szkół Ogólnokształcących nr 1 at Blachnickiego 1 and prints 50.0556,19.9514.",
+        "programEvidence": "Official recruitment page, heading 2026/27, lists first-year classes A/B/C and Spanish beginner groups.",
+        "caveat": "Part of ZSO1 alongside SP10; only the secondary school is proposed. RSPO 479956 is the liceum; 479957 is the parent complex and must not be used. Admission offer, not independent proof every option opened."
+      },
+      "baselineMatches": [],
+      "decision": "add_new_institution"
+    },
+    {
+      "id": "PL-RSPO-133078",
+      "record": {
+        "id": "PL-RSPO-133078",
+        "name": "Publiczne Liceum Ogólnokształcące Zgromadzenia Sióstr Augustianek im. św. Rity",
+        "type": "school",
+        "city": "Kraków",
+        "country": "Poland",
+        "lat": 50.049,
+        "lng": 19.941,
+        "web": "https://liceum.augustianki.pl/",
+        "address": "ul. Skałeczna 10, 31-065 Kraków, Poland",
+        "program": "Español desde nivel inicial como segunda lengua optativa; oferta educativa 2026/27.",
+        "precision": "address",
+        "verified": true,
+        "checkedOn": "2026-12-06",
+        "officialId": "133078",
+        "sourceURL": "https://liceum.augustianki.pl/oferta-edukacyjna/",
+        "addressSource": "https://liceum.augustianki.pl/oferta-edukacyjna/",
+        "coordinateSource": "https://sprawdzadres.pl/malopolskie/krakow/skaleczna/10",
+        "identifierSource": "https://portaledukacyjny.krakow.pl/instcbi/195719%2C%2C2271%2C27%2Cwyszukiwarka.html"
+      },
+      "sourceEvidence": {
+        "coordinateEvidence": "Secondary address report prints 50.0490,19.9410 for Skałeczna 10 and identifies the school and the co-located primary school.",
+        "programEvidence": "School's educational offer explicitly titled 2026/2027 includes beginner Spanish alongside German as second-language choices for the planned first-year classes.",
+        "caveat": "Co-located with primary school SP160; only the liceum is proposed. Source is the admission offer, not independent confirmation that every optional group opened. Do not copy the coordinate directory's inconsistent district label."
+      },
+      "baselineMatches": [],
+      "decision": "add_new_institution"
+    },
+    {
+      "id": "PL-RSPO-20145",
+      "record": {
+        "id": "PL-RSPO-20145",
+        "name": "XXIII Liceum Ogólnokształcące im. płk. pilota Stanisława Skarżyńskiego",
+        "type": "school",
+        "city": "Kraków",
+        "country": "Poland",
+        "lat": 50.079764,
+        "lng": 19.985889,
+        "web": "https://xxiiilo.krakow.pl/",
+        "address": "ul. Seniorów Lotnictwa 5, 31-455 Kraków, Poland",
+        "program": "Español como segunda lengua optativa en los grupos de primero; admisión 2026/27.",
+        "precision": "address",
+        "verified": true,
+        "checkedOn": "2026-12-06",
+        "officialId": "20145",
+        "sourceURL": "https://xxiiilo.krakow.pl/rekrutacja/",
+        "addressSource": "https://xxiiilo.krakow.pl/kontakt/",
+        "coordinateSource": "https://dostepnemiejsce.pl/pl/000103749/zespol-szkol-ogolnoksztalcacych-nr-9-w-krakowie",
+        "identifierSource": "https://portaledukacyjny.krakow.pl/instcbi/195718/2270/1/liceum"
+      },
+      "sourceEvidence": {
+        "coordinateEvidence": "Accessibility directory explicitly places ZSO9, including XXIII LO, at Seniorów Lotnictwa 5 with 50.079764,19.985889. Site point, not a certified entrance.",
+        "programEvidence": "Official recruitment 2026/27 states English is the first language and German or Spanish the second language in every class.",
+        "caveat": "The site is ZSO9 shared with SP128; propose one liceum record, not another parent complex record. Admission offer, not independent proof every option opened."
+      },
+      "baselineMatches": [],
+      "decision": "add_new_institution"
+    },
+    {
+      "id": "PL-RSPO-74772",
+      "record": {
+        "id": "PL-RSPO-74772",
+        "name": "II Liceum Ogólnokształcące im. dr. Władysława Pniewskiego",
+        "type": "school",
+        "city": "Gdańsk",
+        "country": "Poland",
+        "lat": 54.3854,
+        "lng": 18.6092,
+        "web": "https://lo2.edu.gdansk.pl/",
+        "address": "ul. Jana Pestalozziego 7/9, 80-445 Gdańsk, Poland",
+        "program": "Español como segunda lengua optativa en los perfiles 1A y 1E; admisión 2026/27.",
+        "precision": "address",
+        "verified": true,
+        "checkedOn": "2026-12-06",
+        "officialId": "74772",
+        "sourceURL": "https://lo2.edu.gdansk.pl/pl/page/rekrutacja-20/dzien-otwarty",
+        "addressSource": "https://lo2.edu.gdansk.pl/pl/page/kontakt-18",
+        "coordinateSource": "https://sprawdzadres.pl/pomorskie/gdansk/jana-pestalozziego/7_9",
+        "identifierSource": "https://mapa.targeo.pl/ii-liceum-ogolnoksztalcace-im-dr-wladyslawa-pniewskiego-w-gdansku-80-445-gdansk~4491499/liceum/adres"
+      },
+      "sourceEvidence": {
+        "coordinateEvidence": "Secondary address report explicitly identifies II LO Pniewskiego at Jana Pestalozziego 7/9 and prints 54.3854,18.6092. Approximate address/site point.",
+        "programEvidence": "Official 2026/27 recruitment table lists Spanish as an option in 1A (with Norwegian alternative) and 1E (with German alternative).",
+        "caveat": "RSPO 74772 verified through Targeo (updated 2026-02-27), also Kompas; direct RSPO page yields a JavaScript shell. Do not confuse with another II LO bearing Kopernik's name. Admission offer, not independent proof every option opened."
+      },
+      "baselineMatches": [],
+      "decision": "add_new_institution"
+    },
+    {
+      "id": "PL-RSPO-11181",
+      "record": {
+        "id": "PL-RSPO-11181",
+        "name": "IX Liceum Ogólnokształcące im. Krzysztofa Kolbergera",
+        "type": "school",
+        "city": "Gdańsk",
+        "country": "Poland",
+        "lat": 54.3873200980392,
+        "lng": 18.5786369607843,
+        "web": "https://zso1.edu.gdansk.pl/",
+        "address": "ul. płk. Wilka-Krzyżanowskiego 8, 80-271 Gdańsk, Poland",
+        "program": "Español como segunda lengua y perfil lingüístico con español ampliado; oferta y profesorado 2026/27.",
+        "precision": "address",
+        "verified": true,
+        "checkedOn": "2026-12-06",
+        "officialId": "11181",
+        "sourceURL": "https://zso1.edu.gdansk.pl/pl/art/dzien-otwarty-w-ix-lo-w-gdansku-zapraszamy-24-marca.98733.html",
+        "addressSource": "https://zso1.edu.gdansk.pl/pl/page/bip-zso1/bip-informacje-o-szkole-zso1",
+        "coordinateSource": "https://www.biznesfinder.pl/gdansk-liceum-ogolnoksztalcace-nr-ix-171523.html",
+        "identifierSource": "https://www.gov.pl/attachment/85bddfb6-3324-46ce-95e5-38cf3028adca#page=109"
+      },
+      "sourceEvidence": {
+        "additionalSource": "https://zso1.edu.gdansk.pl/pl/page/organizacja-1/dyrekcja-i-nauczyciele",
+        "coordinateEvidence": "Business directory explicitly prints 54.3873200980392,18.5786369607843 for IX LO at the exact current street number. Its old website domain is not used; the current website/address are corroborated by the school's BIP.",
+        "programEvidence": "Official 21 February 2026 article lists Spanish second-language options and profile G English/Spanish/geography for 2026/27. The separate 2026/27 teaching roster includes Spanish teachers.",
+        "caveat": "One liceum record at the ZSO1 site. Coordinate precision is an address/site marker sourced from a directory, not entrance certification. Do not use the street-centre coordinates from Adresy.app (those are explicitly a street midpoint)."
+      },
+      "baselineMatches": [],
+      "decision": "add_new_institution"
+    },
+    {
+      "id": "PL-LO-POZNAN-XII",
+      "record": {
+        "id": "PL-LO-POZNAN-XII",
+        "name": "XII Liceum Ogólnokształcące im. Marii Skłodowskiej-Curie",
+        "type": "school",
+        "city": "Poznań",
+        "country": "Poland",
+        "lat": 52.41558,
+        "lng": 16.93278,
+        "web": "https://lo12.edu.pl/",
+        "address": "ul. gen. Tadeusza Kutrzeby 8, 61-719 Poznań, Poland",
+        "program": "Español como segunda lengua extranjera en las clases 1B1, 1C y 1D de la oferta 2026/27.",
+        "precision": "address",
+        "verified": true,
+        "checkedOn": "2026-12-06",
+        "sourceURL": "https://lo12.edu.pl/?page_id=10229",
+        "addressSource": "https://lo12.edu.pl/?page_id=76",
+        "coordinateSource": "https://mapa.targeo.pl/xii-liceum-ogolnoksztlcace-im-marii-sklodowskiej-curie-gen-tadeusza-kutrzeby-8-61-719-poznan~18996729/liceum/adres"
+      },
+      "sourceEvidence": {
+        "_research": {
+          "registryCandidate": "31869",
+          "registrySource": "https://mapa.targeo.pl/xii-liceum-ogolnoksztlcace-im-marii-sklodowskiej-curie-gen-tadeusza-kutrzeby-8-61-719-poznan~18996729/liceum/adres",
+          "coordinateMethod": "Targeo school POI _LOCATION x16.93278,y52.41558, matching official address. Secondary cartographic source.",
+          "sourceDate": "2026/27 school year; publication date not displayed",
+          "evidence": "1B1 español inicial con una hora adicional; 1C español inicial o continuación; 1D español inicial o alemán. Oferta del propio centro.",
+          "exactNameMatches": [],
+          "sameDomainMatches": [],
+          "nearestExisting": [
+            {
+              "id": "PL-000002",
+              "name": "Adam Mickiewicz University — Spanish Philology",
+              "distanceM": 1143,
+              "web": "",
+              "address": ""
+            },
+            {
+              "id": "PL-000016",
+              "name": "Agrupación de Escuelas Nº4 Józef Tischner",
+              "distanceM": 1143,
+              "web": "",
+              "address": ""
+            },
+            {
+              "id": "REC-PL-034",
+              "name": "International School of Poznan",
+              "distanceM": 1143,
+              "web": "",
+              "address": ""
+            }
+          ],
+          "limitation": "Evidence establishes Spanish in the published2026/27 offer; optional-group enrollment/actual opening was not separately confirmed."
+        }
+      },
+      "baselineMatches": [],
+      "decision": "add_new_institution"
+    },
+    {
+      "id": "PL-LO-POZNAN-XIV",
+      "record": {
+        "id": "PL-LO-POZNAN-XIV",
+        "name": "XIV Liceum Ogólnokształcące im. Kazimierza Wielkiego",
+        "type": "school",
+        "city": "Poznań",
+        "country": "Poland",
+        "lat": 52.386455,
+        "lng": 16.9411339,
+        "web": "https://lo14.poznan.pl/",
+        "address": "os. Piastowskie 106, 61-164 Poznań, Poland",
+        "program": "Español inicial o de continuación; opción de currículo ampliado en la oferta 2026/27.",
+        "precision": "address",
+        "verified": true,
+        "checkedOn": "2026-12-06",
+        "sourceURL": "https://lo14.poznan.pl/propozycja-klas-na-rok-szkolny-2024-2025/",
+        "addressSource": "https://lo14.poznan.pl/kontakt/",
+        "coordinateSource": "https://lo14.poznan.pl/kontakt/"
+      },
+      "sourceEvidence": {
+        "_research": {
+          "registryCandidate": "29142",
+          "registrySource": "https://mapa.targeo.pl/xiv-liceum-ogolnoksztalcace-im-kazimierza-wielkiego-os-piastowskie-106-61-164-poznan~4554861/liceum/adres",
+          "coordinateMethod": "Official contact HTML dojazd Google place link !8m2!3d52.386455!4d16.9411339. Used place point, not iframe camera center; Targeo corroboration52.38649,16.94115.",
+          "sourceDate": "2026/27 title despite legacy2024/25 URL; publication date not displayed",
+          "evidence": "La página actual de clases2026/27 incluye español avanzado o continuación y español desde cero como segunda lengua.",
+          "exactNameMatches": [],
+          "sameDomainMatches": [],
+          "nearestExisting": [
+            {
+              "id": "PL-DELE-POZ-KON",
+              "name": "Centrum Języków Obcych KONTAKT",
+              "distanceM": 1886,
+              "web": "https://kontakt.cjo.pl/",
+              "address": "Plac Bernardyński 1a/1, 61-844 Poznań"
+            },
+            {
+              "id": "PL-000002",
+              "name": "Adam Mickiewicz University — Spanish Philology",
+              "distanceM": 2467,
+              "web": "",
+              "address": ""
+            },
+            {
+              "id": "PL-000016",
+              "name": "Agrupación de Escuelas Nº4 Józef Tischner",
+              "distanceM": 2467,
+              "web": "",
+              "address": ""
+            }
+          ],
+          "limitation": "Evidence establishes Spanish in the published2026/27 offer; optional-group enrollment/actual opening was not separately confirmed."
+        }
+      },
+      "baselineMatches": [],
+      "decision": "add_new_institution"
+    },
+    {
+      "id": "PL-LO-POZNAN-XV",
+      "record": {
+        "id": "PL-LO-POZNAN-XV",
+        "name": "XV Liceum Ogólnokształcące im. prof. Wiktora Degi",
+        "type": "school",
+        "city": "Poznań",
+        "country": "Poland",
+        "lat": 52.4541164,
+        "lng": 16.9141877,
+        "web": "https://www.lo15poznan.pl/",
+        "address": "os. Bolesława Chrobrego 107, 60-681 Poznań, Poland",
+        "program": "Español desde cero como segunda lengua en las clases 1A, 1B y 1C de la oferta 2026/27.",
+        "precision": "address",
+        "verified": true,
+        "checkedOn": "2026-12-06",
+        "sourceURL": "https://www.lo15poznan.pl/profile-klas-2026-2027/",
+        "addressSource": "https://www.lo15poznan.pl/kontakt/",
+        "coordinateSource": "https://www.lo15poznan.pl/kontakt/"
+      },
+      "sourceEvidence": {
+        "_research": {
+          "registryCandidate": "88359",
+          "registrySource": "https://mapa.targeo.pl/xv-liceum-ogolnoksztalcace-im-p0rof-wiktora-degi-60-681-poznan-stare-miasto~4554863/liceum/adres",
+          "coordinateMethod": "Official contact HTML et_pb_map_pin data-lat52.4541164,data-lng16.914187699999957,data-title XV LO Poznań. Rounded lng to7 decimals.",
+          "sourceDate": "2026/27 school year; publication date not displayed",
+          "evidence": "La mitad de cada una de las clases1A,1B,1C cursa español desde cero; la otra mitad alemán.",
+          "exactNameMatches": [],
+          "sameDomainMatches": [],
+          "nearestExisting": [
+            {
+              "id": "PL-000002",
+              "name": "Adam Mickiewicz University — Spanish Philology",
+              "distanceM": 5358,
+              "web": "",
+              "address": ""
+            },
+            {
+              "id": "PL-000016",
+              "name": "Agrupación de Escuelas Nº4 Józef Tischner",
+              "distanceM": 5358,
+              "web": "",
+              "address": ""
+            },
+            {
+              "id": "REC-PL-034",
+              "name": "International School of Poznan",
+              "distanceM": 5358,
+              "web": "",
+              "address": ""
+            }
+          ],
+          "limitation": "Evidence establishes Spanish in the published2026/27 offer; optional-group enrollment/actual opening was not separately confirmed."
+        }
+      },
+      "baselineMatches": [],
+      "decision": "add_new_institution"
+    },
+    {
+      "id": "PL-LO-POZNAN-XX",
+      "record": {
+        "id": "PL-LO-POZNAN-XX",
+        "name": "XX Liceum Ogólnokształcące im. Konstantego Ildefonsa Gałczyńskiego",
+        "type": "school",
+        "city": "Poznań",
+        "country": "Poland",
+        "lat": 52.44082,
+        "lng": 16.93697,
+        "web": "https://lo20.poznan.pl/",
+        "address": "os. Wichrowe Wzgórze 111, Poznań, Poland",
+        "program": "Clase 1D de lenguas con español como materia ampliada; oferta 2026/27.",
+        "precision": "address",
+        "verified": true,
+        "checkedOn": "2026-12-06",
+        "sourceURL": "https://lo20.poznan.pl/proponowane-klasy-w-roku-szkolnym-2023-2024/",
+        "addressSource": "https://lo20.poznan.pl/wp-content/uploads/2026/01/Statut-XX-Liceum_17.12.2025.pdf#page=3",
+        "coordinateSource": "https://mapa.targeo.pl/zespol-szkol-ogolnoksztalcacych-nr-9-os-wichrowe-wzgorze-111-61-674-poznan~14211867/przedsiebiorstwo-firma/adres"
+      },
+      "sourceEvidence": {
+        "_research": {
+          "registryCandidate": "79391",
+          "registrySource": "https://kompasedu.pl/licea/poznan/xx-liceum-ogolnoksztalcace-im-konstantego-ildefonsa-galczynskiego",
+          "coordinateMethod": "Targeo school POI _LOCATION x16.93697,y52.44082, matching official statute address; old organization slug. Secondary source. BTSearch school building corroborates52.44083,16.93694 at https://btsearch.pl/locations/7217.",
+          "sourceDate": "2026/27 current offer despite legacy2023/24 URL; statute approved17December2025 uploadedJanuary2026",
+          "evidence": "El centro ofrece la clase1D de lenguas con español avanzado. Folleto2026/27 también precisa español e inglés como asignaturas ampliadas.",
+          "extraSpanishSource": "https://lo20.poznan.pl/wp-content/uploads/2026/03/Ulotka-XXLO.pdf#page=1",
+          "addressNote": "Official statute establishes school street/building. Postal code omitted because municipal admissions data lists61-699 at group level and61-674 in child entry: https://nabor.pcss.pl/poznan/szkolaponadpodstawowa/zespol/102453 .",
+          "exactNameMatches": [],
+          "sameDomainMatches": [],
+          "nearestExisting": [
+            {
+              "id": "PL-000002",
+              "name": "Adam Mickiewicz University — Spanish Philology",
+              "distanceM": 3910,
+              "web": "",
+              "address": ""
+            },
+            {
+              "id": "PL-000016",
+              "name": "Agrupación de Escuelas Nº4 Józef Tischner",
+              "distanceM": 3910,
+              "web": "",
+              "address": ""
+            },
+            {
+              "id": "REC-PL-034",
+              "name": "International School of Poznan",
+              "distanceM": 3910,
+              "web": "",
+              "address": ""
+            }
+          ],
+          "limitation": "Evidence establishes Spanish in the published2026/27 offer; optional-group enrollment/actual opening was not separately confirmed."
+        }
+      },
+      "baselineMatches": [],
+      "decision": "add_new_institution"
+    },
+    {
+      "id": "PL-LO-WROCLAW-VII",
+      "record": {
+        "id": "PL-LO-WROCLAW-VII",
+        "name": "Liceum Ogólnokształcące nr VII im. Krzysztofa Kamila Baczyńskiego",
+        "type": "school",
+        "city": "Wrocław",
+        "country": "Poland",
+        "lat": 51.0936325,
+        "lng": 17.0060729,
+        "web": "https://ks.lo7.wroc.pl/",
+        "address": "ul. Krucza 49, 53-410 Wrocław, Poland",
+        "program": "Español en las clases 1A1, 1A2 y 1G de la oferta 2026/27.",
+        "precision": "address",
+        "verified": true,
+        "checkedOn": "2026-12-06",
+        "sourceURL": "https://ks.lo7.wroc.pl/index.php/planowane-klasy",
+        "addressSource": "https://ks.lo7.wroc.pl/index.php/kontakt-3",
+        "coordinateSource": "https://geoportal.wroclaw.pl/poi/poi/16043"
+      },
+      "sourceEvidence": {
+        "_research": {
+          "registryCandidate": "11477",
+          "registrySource": "https://mapa.targeo.pl/liceum-ogolnoksztalcace-nr-vii-im-krzysztofa-kamila-baczynskiego-53-410-wroclaw-fabryczna~4523003/liceum/adres",
+          "municipalId": "JLO-07",
+          "coordinateMethod": {
+            "url": "https://geoportal.wroclaw.pl/poi/poi/16043",
+            "epsg": 2177,
+            "x": 6430375.242,
+            "y": 5662536.214,
+            "lat": 51.0936325,
+            "lng": 17.0060729,
+            "method": "Municipal POI marker from public ONLOAD endpoint; transformed EPSG:2177 to EPSG:4326 with pyproj"
+          },
+          "sourceDate": "2026/27 school year; publication date not displayed",
+          "evidence": "Las clases1A1 y1A2 especifican español, junto con latín; biología, química e inglés son materias ampliadas.",
+          "addressNote": "La dirección oficial describe acceso por el patio desde la calleJemiołowa. Coordenada del centro municipal, no entrada topografiada.",
+          "exactNameMatches": [],
+          "sameDomainMatches": [],
+          "nearestExisting": [
+            {
+              "id": "PL-000001",
+              "name": "Casa de España",
+              "distanceM": 2765,
+              "web": "https://www.casadeespana.pl/es",
+              "address": ""
+            },
+            {
+              "id": "PL-000006",
+              "name": "University of Wrocław — Estudios Hispánicos",
+              "distanceM": 2765,
+              "web": "",
+              "address": ""
+            },
+            {
+              "id": "PL-000022",
+              "name": "Liceum Nº IX Juliusz Slowacki",
+              "distanceM": 2765,
+              "web": "",
+              "address": ""
+            }
+          ],
+          "limitation": "Evidence establishes Spanish in the published2026/27 offer; optional-group enrollment/actual opening was not separately confirmed."
+        }
+      },
+      "baselineMatches": [],
+      "decision": "add_new_institution"
+    },
+    {
+      "id": "PL-LO-WROCLAW-XI",
+      "record": {
+        "id": "PL-LO-WROCLAW-XI",
+        "name": "Liceum Ogólnokształcące nr XI im. Stanisława Konarskiego",
+        "type": "school",
+        "city": "Wrocław",
+        "country": "Poland",
+        "lat": 51.106017,
+        "lng": 17.1062653,
+        "web": "https://lo11.wroclaw.pl/",
+        "address": "ul. Spółdzielcza 2a, 51-662 Wrocław, Poland",
+        "program": "Español como materia ampliada en el grupo J y segunda lengua optativa en B y T; oferta 2026/27.",
+        "precision": "address",
+        "verified": true,
+        "checkedOn": "2026-12-06",
+        "sourceURL": "https://lo11.wroclaw.pl/oddzialy-w-roku-szkolnym-26-27",
+        "addressSource": "https://lo11.wroclaw.pl/kontakt",
+        "coordinateSource": "https://geoportal.wroclaw.pl/poi/poi/16277"
+      },
+      "sourceEvidence": {
+        "_research": {
+          "registryCandidate": "106556",
+          "registrySource": "https://mapa.targeo.pl/liceum-ogolnoksztalcace-nr-xi-im-stanislawa-konarskiego-51-662-wroclaw-srodmiescie~4471512/liceum/adres",
+          "municipalId": "JLO-11",
+          "coordinateMethod": {
+            "url": "https://geoportal.wroclaw.pl/poi/poi/16277",
+            "epsg": 2177,
+            "x": 6437410.337,
+            "y": 5663823.875,
+            "lat": 51.106017,
+            "lng": 17.1062653,
+            "method": "Municipal POI marker from public ONLOAD endpoint; transformed EPSG:2177 to EPSG:4326 with pyproj"
+          },
+          "sourceDate": "2026/27 school year; publication date not displayed",
+          "evidence": "El grupoJ lleva español entre las materias ampliadas. B yT ofrecen español o alemán como segunda lengua; la admisión al grupo de español depende del orden de entrega documental.",
+          "exactNameMatches": [],
+          "sameDomainMatches": [],
+          "nearestExisting": [
+            {
+              "id": "PL-000001",
+              "name": "Casa de España",
+              "distanceM": 4736,
+              "web": "https://www.casadeespana.pl/es",
+              "address": ""
+            },
+            {
+              "id": "PL-000006",
+              "name": "University of Wrocław — Estudios Hispánicos",
+              "distanceM": 4736,
+              "web": "",
+              "address": ""
+            },
+            {
+              "id": "PL-000022",
+              "name": "Liceum Nº IX Juliusz Slowacki",
+              "distanceM": 4736,
+              "web": "",
+              "address": ""
+            }
+          ],
+          "limitation": "Evidence establishes Spanish in the published2026/27 offer; optional-group enrollment/actual opening was not separately confirmed."
+        }
+      },
+      "baselineMatches": [],
+      "decision": "add_new_institution"
+    },
+    {
+      "id": "PL-LO-WROCLAW-XIV",
+      "record": {
+        "id": "PL-LO-WROCLAW-XIV",
+        "name": "Liceum Ogólnokształcące nr XIV im. Polonii Belgijskiej",
+        "type": "school",
+        "city": "Wrocław",
+        "country": "Poland",
+        "lat": 51.1321585,
+        "lng": 17.0783346,
+        "web": "https://lo14.wroc.pl/",
+        "address": "al. Aleksandra Brücknera 10, 51-410 Wrocław, Poland",
+        "program": "Español como segunda lengua extranjera en la oferta educativa 2026/27.",
+        "precision": "address",
+        "verified": true,
+        "checkedOn": "2026-12-06",
+        "sourceURL": "https://lo14.wroc.pl/oferta-edukacyjna-na-rok-szkolny-20252026,1703,pl",
+        "addressSource": "https://lo14.wroc.pl/lokalizacja-i-dojazd,37,pl",
+        "coordinateSource": "https://geoportal.wroclaw.pl/poi/poi/16276"
+      },
+      "sourceEvidence": {
+        "_research": {
+          "registryCandidate": "68321",
+          "registrySource": "https://mapa.targeo.pl/liceum-ogolnoksztalcace-nr-xiv-im-polonii-belgijskiej-51-410-wroclaw-psie-pole~4521865/liceum/adres",
+          "municipalId": "JLO-14",
+          "coordinateMethod": {
+            "url": "https://geoportal.wroclaw.pl/poi/poi/16276",
+            "epsg": 2177,
+            "x": 6435490.758,
+            "y": 5666755.942,
+            "lat": 51.1321585,
+            "lng": 17.0783346,
+            "method": "Municipal POI marker from public ONLOAD endpoint; transformed EPSG:2177 to EPSG:4326 with pyproj"
+          },
+          "sourceDate": "Edited16April2026; title2026/27 despite legacy2025/26 URL",
+          "evidence": "La tabla de2026/27 ofrece español entre los idiomas de los perfilesA–H. Es segunda lengua, sin afirmar enseñanza bilingüe española.",
+          "exactNameMatches": [],
+          "sameDomainMatches": [],
+          "nearestExisting": [
+            {
+              "id": "PL-DELE-WRO-CASA",
+              "name": "Casa de España Wrocław",
+              "distanceM": 3223,
+              "web": "https://www.casadeespana.pl/",
+              "address": "ul. Kilińskiego 32, 50-264 Wrocław"
+            },
+            {
+              "id": "PL-000001",
+              "name": "Casa de España",
+              "distanceM": 3874,
+              "web": "https://www.casadeespana.pl/es",
+              "address": ""
+            },
+            {
+              "id": "PL-000006",
+              "name": "University of Wrocław — Estudios Hispánicos",
+              "distanceM": 3874,
+              "web": "",
+              "address": ""
+            }
+          ],
+          "limitation": "Evidence establishes Spanish in the published2026/27 offer; optional-group enrollment/actual opening was not separately confirmed."
+        }
+      },
+      "baselineMatches": [],
+      "decision": "add_new_institution"
+    }
+  ]
+}

@@ -57,3 +57,11 @@ Run `node audits/capture-effective-inventory.mjs` from the repository root in an
 
 ## Privacy
 Private/internal email fields, private contacts, internal notes and teacher data are never exported here. Teachers are added only through voluntary registration.
+
+## Polonia y consolidación de duplicados (6 diciembre 2026)
+
+`poland-schools-20261206.js` añade 13 liceos con oferta oficial de español 2026/27: cuatro en Kraków, cuatro en Poznań, tres en Wrocław y dos en Gdańsk. Cada ficha incluye dirección, punto de sede y fuentes. Los documentos de admisión describen oferta, sin garantizar la apertura de cada grupo optativo. [Auditoría y limitaciones](../audits/poland-schools-20261206.md); [fuentes y cruces por registro](../audits/poland-schools-20261206-decisions.json).
+
+`reviewed-consolidations-20261206.js` unifica tres pares confirmados mediante IDs explícitos. Las fichas conservadas mantienen sus campos; los IDs retirados siguen funcionando en enlaces compartidos y favoritos. La lectura de favoritos no reescribe el almacenamiento. El cambio no aplica fusiones por similitud de nombre. [Decisiones](../audits/reviewed-consolidations-20261206.md).
+
+Base: 9.348 registros. La combinación de 13 altas y 3 duplicados unificados debe producir **9.358** registros, marcadores e IDs. Antes de publicar se exige la auditoría de Chrome, la conservación de las 9.345 fichas restantes y pruebas de enlaces antiguos, favoritos y exportación CSV. Los resultados efectivos se adjuntan al PR.
