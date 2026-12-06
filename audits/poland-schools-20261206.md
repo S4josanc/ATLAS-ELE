@@ -1,0 +1,53 @@
+# AtlasELE — Polonia y revisión de duplicados (6 diciembre 2026)
+
+## Alcance
+
+13 nuevas fichas: cuatro en Kraków, cuatro en Poznań, tres en Wrocław y dos en Gdańsk. Todas cuentan con una oferta de español para 2026/27 publicada por el propio centro, dirección contrastada y coordenadas de la sede o dirección.
+
+La base es el [inventario de Chrome de main](https://github.com/S4josanc/ATLAS-ELE/actions/runs/47574240705), artefacto `15956070210`, commit `424c8b4009beb00d3109c8426bb990c009c2c7d9`: 9.348 registros. Esta revisión añade 13 y consolida tres duplicados confirmados. Resultado esperado para publicación: **9.358 registros, marcadores e IDs**, con 9.345 fichas anteriores conservadas sin alterar sus campos públicos.
+
+Las consolidaciones y la compatibilidad con enlaces y favoritos se documentan en [reviewed-consolidations-20261206.md](reviewed-consolidations-20261206.md).
+
+## Centros y fuentes
+
+| Centro | Ciudad | Dirección | Español 2026/27 | Coordenadas |
+|---|---|---|---|---|
+| [IV Liceum Ogólnokształcące im. Tadeusza Kościuszki](https://www.iv-lo.krakow.pl/) | Kraków | [ul. Krzemionki 11, 30-525 Kraków, Poland](https://www.iv-lo.krakow.pl/jezyki-obce-7/) | [Español de continuación; opción de español ampliado en el grupo GH. Oferta 2026/27 sin grupo de principiantes.](https://www.iv-lo.krakow.pl/jezyki-obce-7/) | [50.041186737419544, 19.946004993817958](https://adresy.app/szkoly/iv-liceum-ogolnoksztalcace-im-tadeusza-kosciuszki-w-krakowie-8286/) |
+| [XLV Liceum Ogólnokształcące im. Wisławy Szymborskiej](https://zso1.edu.pl/) | Kraków | [ul. ks. Franciszka Blachnickiego 1, 31-535 Kraków, Poland](https://www.bip.krakow.pl/?bip_id=642&dok=struktura) | [Español desde nivel inicial como segunda lengua; oferta de admisión 2026/27.](https://zso1.edu.pl/rekrutacja-lo-xlv/) | [50.0556, 19.9514](https://sprawdzadres.pl/malopolskie/krakow/franciszka-blachnickiego/1) |
+| [Publiczne Liceum Ogólnokształcące Zgromadzenia Sióstr Augustianek im. św. Rity](https://liceum.augustianki.pl/) | Kraków | [ul. Skałeczna 10, 31-065 Kraków, Poland](https://liceum.augustianki.pl/oferta-edukacyjna/) | [Español desde nivel inicial como segunda lengua optativa; oferta educativa 2026/27.](https://liceum.augustianki.pl/oferta-edukacyjna/) | [50.049, 19.941](https://sprawdzadres.pl/malopolskie/krakow/skaleczna/10) |
+| [XXIII Liceum Ogólnokształcące im. płk. pilota Stanisława Skarżyńskiego](https://xxiiilo.krakow.pl/) | Kraków | [ul. Seniorów Lotnictwa 5, 31-455 Kraków, Poland](https://xxiiilo.krakow.pl/kontakt/) | [Español como segunda lengua optativa en los grupos de primero; admisión 2026/27.](https://xxiiilo.krakow.pl/rekrutacja/) | [50.079764, 19.985889](https://dostepnemiejsce.pl/pl/000103749/zespol-szkol-ogolnoksztalcacych-nr-9-w-krakowie) |
+| [II Liceum Ogólnokształcące im. dr. Władysława Pniewskiego](https://lo2.edu.gdansk.pl/) | Gdańsk | [ul. Jana Pestalozziego 7/9, 80-445 Gdańsk, Poland](https://lo2.edu.gdansk.pl/pl/page/kontakt-18) | [Español como segunda lengua optativa en los perfiles 1A y 1E; admisión 2026/27.](https://lo2.edu.gdansk.pl/pl/page/rekrutacja-20/dzien-otwarty) | [54.3854, 18.6092](https://sprawdzadres.pl/pomorskie/gdansk/jana-pestalozziego/7_9) |
+| [IX Liceum Ogólnokształcące im. Krzysztofa Kolbergera](https://zso1.edu.gdansk.pl/) | Gdańsk | [ul. płk. Wilka-Krzyżanowskiego 8, 80-271 Gdańsk, Poland](https://zso1.edu.gdansk.pl/pl/page/bip-zso1/bip-informacje-o-szkole-zso1) | [Español como segunda lengua y perfil lingüístico con español ampliado; oferta y profesorado 2026/27.](https://zso1.edu.gdansk.pl/pl/art/dzien-otwarty-w-ix-lo-w-gdansku-zapraszamy-24-marca.98733.html) | [54.3873200980392, 18.5786369607843](https://www.biznesfinder.pl/gdansk-liceum-ogolnoksztalcace-nr-ix-171523.html) |
+| [XII Liceum Ogólnokształcące im. Marii Skłodowskiej-Curie](https://lo12.edu.pl/) | Poznań | [ul. gen. Tadeusza Kutrzeby 8, 61-719 Poznań, Poland](https://lo12.edu.pl/?page_id=76) | [Español como segunda lengua extranjera en las clases 1B1, 1C y 1D de la oferta 2026/27.](https://lo12.edu.pl/?page_id=10229) | [52.41558, 16.93278](https://mapa.targeo.pl/xii-liceum-ogolnoksztlcace-im-marii-sklodowskiej-curie-gen-tadeusza-kutrzeby-8-61-719-poznan~18996729/liceum/adres) |
+| [XIV Liceum Ogólnokształcące im. Kazimierza Wielkiego](https://lo14.poznan.pl/) | Poznań | [os. Piastowskie 106, 61-164 Poznań, Poland](https://lo14.poznan.pl/kontakt/) | [Español inicial o de continuación; opción de currículo ampliado en la oferta 2026/27.](https://lo14.poznan.pl/propozycja-klas-na-rok-szkolny-2024-2025/) | [52.386455, 16.9411339](https://lo14.poznan.pl/kontakt/) |
+| [XV Liceum Ogólnokształcące im. prof. Wiktora Degi](https://www.lo15poznan.pl/) | Poznań | [os. Bolesława Chrobrego 107, 60-681 Poznań, Poland](https://www.lo15poznan.pl/kontakt/) | [Español desde cero como segunda lengua en las clases 1A, 1B y 1C de la oferta 2026/27.](https://www.lo15poznan.pl/profile-klas-2026-2027/) | [52.4541164, 16.9141877](https://www.lo15poznan.pl/kontakt/) |
+| [XX Liceum Ogólnokształcące im. Konstantego Ildefonsa Gałczyńskiego](https://lo20.poznan.pl/) | Poznań | [os. Wichrowe Wzgórze 111, Poznań, Poland](https://lo20.poznan.pl/wp-content/uploads/2026/01/Statut-XX-Liceum_17.12.2025.pdf#page=3) | [Clase 1D de lenguas con español como materia ampliada; oferta 2026/27.](https://lo20.poznan.pl/proponowane-klasy-w-roku-szkolnym-2023-2024/) | [52.44082, 16.93697](https://mapa.targeo.pl/zespol-szkol-ogolnoksztalcacych-nr-9-os-wichrowe-wzgorze-111-61-674-poznan~14211867/przedsiebiorstwo-firma/adres) |
+| [Liceum Ogólnokształcące nr VII im. Krzysztofa Kamila Baczyńskiego](https://ks.lo7.wroc.pl/) | Wrocław | [ul. Krucza 49, 53-410 Wrocław, Poland](https://ks.lo7.wroc.pl/index.php/kontakt-3) | [Español en las clases 1A1, 1A2 y 1G de la oferta 2026/27.](https://ks.lo7.wroc.pl/index.php/planowane-klasy) | [51.0936325, 17.0060729](https://geoportal.wroclaw.pl/poi/poi/16043) |
+| [Liceum Ogólnokształcące nr XI im. Stanisława Konarskiego](https://lo11.wroclaw.pl/) | Wrocław | [ul. Spółdzielcza 2a, 51-662 Wrocław, Poland](https://lo11.wroclaw.pl/kontakt) | [Español como materia ampliada en el grupo J y segunda lengua optativa en B y T; oferta 2026/27.](https://lo11.wroclaw.pl/oddzialy-w-roku-szkolnym-26-27) | [51.106017, 17.1062653](https://geoportal.wroclaw.pl/poi/poi/16277) |
+| [Liceum Ogólnokształcące nr XIV im. Polonii Belgijskiej](https://lo14.wroc.pl/) | Wrocław | [al. Aleksandra Brücknera 10, 51-410 Wrocław, Poland](https://lo14.wroc.pl/lokalizacja-i-dojazd,37,pl) | [Español como segunda lengua extranjera en la oferta educativa 2026/27.](https://lo14.wroc.pl/oferta-edukacyjna-na-rok-szkolny-20252026,1703,pl) | [51.1321585, 17.0783346](https://geoportal.wroclaw.pl/poi/poi/16276) |
+
+## Decisiones de revisión
+
+La [relación completa de fuentes y cruces](poland-schools-20261206-decisions.json) recoge cada comprobación. Se cruzaron los candidatos con los 9.348 registros efectivos por ID, nombre normalizado, dominio, dirección y proximidad de 350 m. También se revisaron las fichas de las cuatro ciudades, incluidas las variantes Cracovia/Kraków, Poznan/Poznań y Wroclaw/Wrocław. La proximidad por sí sola no prueba identidad, especialmente cuando una ficha antigua utiliza el centro urbano.
+
+No se incorpora un segundo registro para los complejos ZSO1 de Kraków o Gdańsk ni para ZSO9 de Kraków: se añade únicamente el liceo cuya oferta de español está documentada. La escuela primaria que comparte edificio no se convierte en otra alta. El ZSO4 Józef Tischner de Poznań ya existente corresponde a XVII LO en Czecha 59 y no es ninguno de los cuatro liceos nuevos. El International High School of Wrocław existente pertenece a FEM en Racławicka 101 y es distinto del XIV LO de Brücknera 10.
+
+Los siete centros de Poznań y Wrocław conservan IDs locales estables de AtlasELE. Los números RSPO encontrados solo en fuentes secundarias quedan como candidatos en la documentación, sin presentarlos como consultas directas al registro. Las otras seis fichas consignan un número RSPO con su fuente; en II LO Pniewskiego se utilizó el directorio Targeo, porque la ficha oficial requiere JavaScript.
+
+## Alcance de las fuentes
+
+Las páginas de admisión confirman que el centro ofrece español, pero no acreditan por separado que cada grupo opcional se haya abierto. IV LO de Kraków indica expresamente que no prevé grupo inicial: se ha conservado ese matiz en la ficha. «Materia ampliada» describe la modalidad curricular polaca y no presupone por sí sola un requisito de nivel previo. IX LO de Gdańsk aporta también una plantilla docente 2026/27 con profesorado de español.
+
+Tres URLs conservan años anteriores en su ruta: XIV LO y XX LO de Poznań, y XIV LO de Wrocław. Se contrastó el contenido actual, cuyo encabezado se refiere a 2026/27. El IX LO de Poznań no se incorporó porque el cuerpo de la oferta recuperada seguía describiendo 2025/26.
+
+Las tres coordenadas de Wrocław proceden del GIS municipal. El marcador público está en EPSG:2177; se convirtió a EPSG:4326 con orden explícito de easting/northing y se reprodujo de forma independiente. Los valores originales constan en la relación de decisiones. XIV y XV de Poznań usan puntos publicados en las páginas oficiales de contacto. Los demás puntos proceden de directorios cartográficos, de direcciones o de accesibilidad y se contrastaron con el domicilio del centro. Ningún punto se presenta como una entrada medida sobre el terreno.
+
+XX LO de Poznań queda sin código postal: la plataforma municipal presenta dos valores distintos. La calle y el número, Wichrowe Wzgórze 111, están confirmados por su estatuto oficial. La discrepancia no impide identificar la sede.
+
+## Comprobación antes de publicar
+
+La auditoría de Chrome lee el nuevo lote de forma independiente a index.html, comprueba los 13 registros y los textos de programa y procedencia, además de conservar las revisiones anteriores. El control de consolidaciones abre los tres enlaces antiguos y comprueba favoritos, retirada, guardado de nuevo y exportación CSV. Las combinaciones de IDs inválidas deben rechazarse sin alterar datos.
+
+La publicación requiere el control del PR en verde, una comparación del inventario completo con la base y, tras la fusión, el control de main y el despliegue de Pages. Los resultados observados y los enlaces a las ejecuciones se registran en el PR. La existencia de este documento no prueba por sí sola que el cambio esté desplegado.
+
+Los 56 grupos históricos detectados por coincidencia normalizada de nombre y ciudad siguen siendo posibles coincidencias, no 56 duplicados confirmados. Las tres consolidaciones de esta revisión no formaban parte de ese indicador por diferencias de nombre o idioma de la ciudad.

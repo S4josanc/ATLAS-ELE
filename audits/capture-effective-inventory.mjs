@@ -6,6 +6,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { runInNewContext } from 'node:vm';
 import { chromium } from 'playwright';
+import { checkInstitutionAliases } from './check-institution-aliases.mjs';
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 // Read reviewed batches independently of index.html so a missing script tag fails the audit.
 const reviewedContext={window:{}};
@@ -23,6 +24,13 @@ runInNewContext(await readFile(path.join(root,'data','poland-czech-spanish-20261
 const polandCzech=reviewedContext.window.ATLAS_POLAND_CZECH_SPANISH_20261205;
 if(!Array.isArray(polandCzech)||polandCzech.length!==8)throw Error('Poland/Czech reviewed batch must contain exactly 8 schools');
 if(new Set(polandCzech.map(x=>String(x.id||'').toUpperCase())).size!==polandCzech.length)throw Error('Poland/Czech reviewed schools duplicate IDs');
+runInNewContext(await readFile(path.join(root,'data','poland-schools-20261206.js'),'utf8'),reviewedContext);
+const poland2026=reviewedContext.window.ATLAS_POLAND_SPANISH_20261206;
+if(!Array.isArray(poland2026)||poland2026.length!==13)throw Error('Poland December 6 batch must contain exactly 13 schools');
+if(new Set(poland2026.map(x=>String(x.id||'').toUpperCase())).size!==poland2026.length)throw Error('Poland December 6 batch duplicates IDs');
+runInNewContext(await readFile(path.join(root,'data','reviewed-consolidations-20261206.js'),'utf8'),reviewedContext);
+const consolidations=reviewedContext.window.ATLAS_REVIEWED_CONSOLIDATIONS_20261206;
+if(!Array.isArray(consolidations)||consolidations.length!==3)throw Error('Expected three explicitly reviewed institution consolidations');
 const reviewedIds=reviewedCentralEurope.map(x=>String(x.id||'').trim().toUpperCase());
 if(reviewedIds.some(id=>!id)||new Set(reviewedIds).size!==reviewedIds.length)throw Error('Reviewed source batches contain a missing or duplicate school ID.');
 const mime={'.html':'text/html; charset=utf-8','.js':'application/javascript; charset=utf-8','.json':'application/json; charset=utf-8','.css':'text/css; charset=utf-8','.png':'image/png','.jpg':'image/jpeg','.svg':'image/svg+xml'};
@@ -109,6 +117,13 @@ try{
   const matches=metrics.publicRecords.filter(x=>x.id===school.id);
   return {id:school.id,matched:matches.length,correct:matches.length===1&&['name','type','city','country','lat','lng','web','address','precision'].every(key=>matches[0][key]===school[key])};
  });
+ metrics.reviewedPoland2026=await page.evaluate(expected=>expected.map(school=>{
+  const matches=data.filter(x=>x.id===school.id);
+  // Include program and provenance, which are not part of the public inventory snapshot.
+  const mismatchedFields=Object.keys(school).filter(key=>matches.length!==1||matches[0][key]!==school[key]);
+  return {id:school.id,matched:matches.length,correct:mismatchedFields.length===0,mismatchedFields};
+ }),poland2026);
+ metrics.reviewedConsolidations=await checkInstitutionAliases({page,baseURL:'http://127.0.0.1:'+server.address().port+'/',merges:consolidations});
  await mkdir(path.join(root,'audits'),{recursive:true});
  await writeFile(path.join(root,'audits','effective-inventory.json'),JSON.stringify(metrics,null,2)+'\n');
  console.log('EFFECTIVE INVENTORY',JSON.stringify({
@@ -121,13 +136,18 @@ try{
    reviewedCentralEurope:{expected:reviewedCentralEurope.length,correct:metrics.reviewedCentralEurope.filter(x=>x.correct).length},
    reviewedCzSk:{expected:testedCzSk.length,correct:metrics.reviewedCzSk.filter(x=>x.correct).length},
    reviewedPolandCzech:{expected:polandCzech.length,correct:metrics.reviewedPolandCzech.filter(x=>x.correct).length},
+   reviewedPoland2026:{expected:poland2026.length,correct:metrics.reviewedPoland2026.filter(x=>x.correct).length},
+   reviewedConsolidations:metrics.reviewedConsolidations,
   packedMasterFragments:metrics.packedMasterFragments,
   jsErrors:jsErrors.slice(0,6),failedRequests:failedRequests.slice(0,6)
  }));
  if(metrics.mapRecords!==metrics.mapMarkers||metrics.mapRecords!==metrics.displayedCount)throw Error('Map marker count does not match the rendered count.');
+ if(metrics.mapRecords!==metrics.uniqueIDs)throw Error('Effective map contains duplicate institution IDs.');
+ if(jsErrors.length)throw Error('JavaScript errors occurred while auditing map and institution aliases.');
  if(!reviewedCentralEurope.length||metrics.reviewedCentralEurope.some(x=>!x.correct))throw Error('A reviewed Central European school is missing, duplicated or changed in the effective map.');
  if(metrics.reviewedCzSk.some(x=>!x.correct))throw Error('A Czech or Slovak reviewed school was missing, duplicated or not updated as proposed.');
  if(metrics.reviewedPolandCzech.some(x=>!x.correct))throw Error('A reviewed Poland/Czech school was missing, duplicated or changed in the effective map.');
+ if(metrics.reviewedPoland2026.some(x=>!x.correct))throw Error('A reviewed December 6 Polish school or its Spanish evidence changed in the effective map.');
  const expectedVerified=metrics.verifiedCoordinatesAndAddresses.length;
  if(expectedVerified<12||metrics.verifiedBatch?.sourceRows!==expectedVerified||metrics.verifiedBatch.skipped!==0||metrics.verifiedBatch.added+metrics.verifiedBatch.enriched!==expectedVerified)throw Error('Verified school records were missing or ambiguous.');
  if(metrics.verifiedCoordinatesAndAddresses.some(x=>!x.correctCoordinatesAndAddress))throw Error('A verified school is missing or not at its government-supplied coordinates.');
